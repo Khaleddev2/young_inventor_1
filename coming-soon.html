@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coming Soon - Young Inventor</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+  <!-- ربط ملفات CSS -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/coming-soon.css">
+</head>
+<body>
+  <header role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="piic/logo.png" alt="Young Inventor logo">
+        <h1>Young Inventor</h1>
+      </div>
+      
+      <div class="nav-container">
+        <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+        
+        <nav class="nav-links" role="navigation" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          
+          <!-- القائمة المنسدلة لمجالنا -->
+          <div class="dropdown">
+            <a href="">Our Fields</a>
+            <div class="dropdown-content">
+              <div class="dropdown-columns">
+                <div class="dropdown-column">
+                  <h4>Activate</h4>
+                  <a href="#">Fun Day</a>
+                  <h4>Our Curriculum</h4>
+                  <a href="coming-soon.html">Discover it</a>
+                </div>
+                <div class="dropdown-column">
+                  <h4>Our Products</h4>
+                  <a href="coming-soon.html">جوجو</a>
+                  <a href="coming-soon.html">هيكلي العظمي</a>
+                  <a href="coming-soon.html">مستر رقم</a>
+                  <a href="coming-soon.html">Discover All</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="dropdown">
+            <a href="coming-soon.html">Blog</a>
+            <div class="dropdown-content">
+              <div class="dropdown-columns">
+                <div class="dropdown-column">
+                  <h4>Blog</h4>
+                  <a href="coming-soon.html">News</a>
+                  <h4>Event</h4>
+                  <a href="coming-soon.html">Fun Day</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="coming-soon.html">Contact us</a>
+          <a href="coming-soon.html">Join us</a>
+
+          <div class="lang-switcher">
+            <a href="coming-soon.html" class="lang-btn active">English</a>
+            <a href="coming-soon-ar.html" class="lang-btn">العربية</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="site">
+    <!-- Coming Soon Hero Section -->
+    <section class="coming-soon-hero">
+      <div class="coming-soon-content">
+        <div class="coming-soon-icon">🚧</div>
+        <h2>We're Building Something Amazing!</h2>
+        <p>Our team is working hard to bring you an incredible experience. This page is under construction and will be available soon. Stay tuned for exciting updates!</p>
+        
+        <!-- Countdown Timer -->
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+          <div class="progress-info">
+            <span class="progress-label">Development Progress</span>
+            <span class="progress-percentage">50%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 50%"></div>
+          </div>
+        </div>
+
+        <a href="index.html" class="cta">Back to Homepage</a>
+      </div>
+    </section>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div class="brand">
+          <img src="piic/logo.png" alt="Young Inventor Logo">
+          <h2>Young Inventor</h2>
+        </div>
+        <p class="muted">Inspiring creativity, innovation, and curiosity in young minds through hands-on STEM education.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="coming-soon.html">Our Products</a></li>
+          <li><a href="coming-soon.html">Our Curriculum</a></li>
+          <li><a href="coming-soon.html">Blog</a></li>
+          <li><a href="coming-soon.html">Join Us</a></li>
+          <li><a href="coming-soon.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p class="muted">khaled.ahmad.hasan@gmail.com</p>
+        <p class="muted">+962 7X XXX XXXX</p>
+
+        <div class="socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="Twitter">t</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Young Inventor. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Navigation Toggle
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                navLinks.classList.toggle('active');
+                if (navLinks.classList.contains('active')) {
+                    menuToggle.textContent = '✕';
+                } else {
+                    menuToggle.textContent = '☰';
+                }
+            });
+            
+            const navItems = navLinks.querySelectorAll('a');
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    navLinks.classList.remove('active');
+                    menuToggle.textContent = '☰';
+                });
+            });
+            
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.nav-links') && !event.target.closest('.menu-toggle')) {
+                    navLinks.classList.remove('active');
+                    menuToggle.textContent = '☰';
+                }
+            });
+            
+            navLinks.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        }
+    });
+
+    // Countdown Timer
+    function updateCountdown() {
+        const launchDate = new Date('2025-03-01T00:00:00').getTime();
+        const now = new Date().getTime();
+        const distance = launchDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById('days').textContent = days.toString().padStart(2, '0');
+        document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+        document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+        document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+
+        if (distance < 0) {
+            clearInterval(countdownTimer);
+            document.querySelector('.countdown-timer').innerHTML = '<div style="font-size: 24px; color: var(--green); font-weight: bold;">We\'re Live! 🎉</div>';
+        }
+    }
+
+    // Initialize countdown
+    updateCountdown();
+    const countdownTimer = setInterval(updateCountdown, 1000);
+
+    // Notify Form Handler
+    document.querySelector('.notify-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = this.querySelector('.notify-input').value;
+        
+        // Simulate form submission
+        const btn = this.querySelector('.notify-btn');
+        const originalText = btn.textContent;
+        
+        btn.textContent = 'Submitting...';
+        btn.disabled = true;
+        
+        setTimeout(() => {
+            btn.textContent = 'Subscribed! ✓';
+            btn.style.background = 'var(--green)';
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.disabled = false;
+                this.reset();
+            }, 2000);
+        }, 1000);
+        
+        // Here you would typically send the email to your backend
+        console.log('Email submitted:', email);
+    });
+
+    // Animate progress bar on scroll
+    function animateProgressBar() {
+        const progressFill = document.querySelector('.progress-fill');
+        const progressSection = document.querySelector('.progress-section');
+        
+        const sectionTop = progressSection.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (sectionTop < windowHeight * 0.8) {
+            progressFill.style.width = '75%';
+        }
+    }
+
+    window.addEventListener('scroll', animateProgressBar);
+    window.addEventListener('load', animateProgressBar);
+  </script>
+</body>
+</html>
